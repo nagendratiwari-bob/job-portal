@@ -14,7 +14,7 @@ function Register(){
         console.log("register date:", {name,email,password})
 
         try{
-            await axios.post("http://localhost:3000/api/auth/register",
+            await axios.post(`${API_URL}/api/auth/register`,
                 {
                 username: name,
                 email,

@@ -16,7 +16,7 @@ function Login ({onLogin}){
     if (!email ||!password) return;
 
     try{
-        const res = await axios.post("http://localhost:3000/api/auth/login",
+        const res = await axios.post(`${API_URL}/api/auth/login`,
             {
                 email,
                 password
