@@ -15,7 +15,7 @@ app.use(cookieParser());
 const allowedOrigins = [
 
   "http://localhost:5173",
-  "http://job-portal-one-sooty.vercel.app",
+  "https://job-portal-one-sooty.vercel.app",
   process.env.CLIENT_URL,
 
 ].filter(Boolean);
