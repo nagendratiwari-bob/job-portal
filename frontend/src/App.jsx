@@ -266,7 +266,7 @@ useEffect(() => {
     }
 
     const res = await axios.post(
-      `${API_URL}}/api/jobs/job`,
+      `${API_URL}/api/jobs/job`,
       payload,
       { withCredentials: true }
     );
