@@ -270,7 +270,7 @@ useEffect(() => {
             ) : (
               <div className="applications-list">
                 {applicants.map((app, idx) => {
-                  const jobId = app._id || app.id || app.jobId;
+                  const jobId = app._id || app.id;
                 
                 return(
                   <div key={appId ||`app-${idx}`} className="application-item">
