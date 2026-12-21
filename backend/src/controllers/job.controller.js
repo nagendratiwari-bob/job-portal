@@ -10,11 +10,19 @@ async function createJob(req, res){
 
     try{
 
-const file = req.file;
-
-const result = await uploadFile(file.buffer);
-
 const {companyName, location, brandLogo, pay, tag1, tag2, post} = req.body;
+
+      if(!companyName || !location || !pay || !post){
+        return res.status(400).json({message:"Missing required job field"});
+      }
+
+      let brandLogoUrl = brandLogo || "";
+
+      if(req.file){
+        const result = await uploadFile(req.file.buffer);
+        brandLogoUrl = result?.url || brandLogoUrl;
+      }
+
 
 const job = await jobModel.create({
     companyName,
@@ -44,8 +52,7 @@ const job = await jobModel.create({
     })
 
     }  catch (err) {
-    console.log(err)
-    return res.status(401).json({message:"Unauthorized2"})
+    return res.status(500).json({message:err.message || "Failed to create Job"})
     
 }
 
