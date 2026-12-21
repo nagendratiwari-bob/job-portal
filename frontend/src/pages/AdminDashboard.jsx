@@ -227,7 +227,7 @@ useEffect(() => {
             <h3 className="admin-section-title">Active Listings</h3>
             <div className="applications-list">
               {jobs.map((job, idx) => {
-                const jobId = job._id || job.id|| idx;
+                const jobId = job._id || job.id;
       
 
                 return (
