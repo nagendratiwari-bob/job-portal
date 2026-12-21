@@ -228,10 +228,10 @@ useEffect(() => {
             <div className="applications-list">
               {jobs.map((job, idx) => {
                 const jobId = job._id || job.id|| idx;
-                const rowKey = jobId || `job-${idx}`;
+      
 
                 return (
-                  <div key={rowKey} className="application-item">
+                  <div key={jobId || `job-${idx}`} className="application-item">
                     <div className="application-header">
                       <div>
                         <p className="application-company">
@@ -243,7 +243,7 @@ useEffect(() => {
                         type="button"
                         className="withdraw-btn"
                         disabled={!jobId}
-                        onClick={() => jobID && onDeleteJob(jobId)}
+                        onClick={() => {if(jobID) onDeleteJob(jobId)}}
                       >
                         Delete
                       </button>
