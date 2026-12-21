@@ -243,7 +243,7 @@ useEffect(() => {
                         type="button"
                         className="withdraw-btn"
                         disabled={!jobId}
-                        onClick={() => {if(jobID) onDeleteJob(jobId)}}
+                        onClick={() => {if(jobId) onDeleteJob(jobId)}}
                       >
                         Delete
                       </button>
