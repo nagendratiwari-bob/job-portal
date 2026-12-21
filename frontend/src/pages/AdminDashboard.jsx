@@ -227,9 +227,11 @@ useEffect(() => {
             <h3 className="admin-section-title">Active Listings</h3>
             <div className="applications-list">
               {jobs.map((job, idx) => {
-                const currentId = job._id || job.id|| idx;
+                const jobId = job._id || job.id|| idx;
+                const rowKey = jobId || `job-${idx}`;
+
                 return (
-                  <div key={currentId} className="application-item">
+                  <div key={rowKey} className="application-item">
                     <div className="application-header">
                       <div>
                         <p className="application-company">
@@ -240,7 +242,8 @@ useEffect(() => {
                       <button
                         type="button"
                         className="withdraw-btn"
-                        onClick={() => onDeleteJob(currentId)}
+                        disabled={!jobId}
+                        onClick={() => jobID && onDeleteJob(jobId)}
                       >
                         Delete
                       </button>
