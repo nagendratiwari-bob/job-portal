@@ -260,6 +260,7 @@ useEffect(() => {
             </div>
           </div>
         ) : (
+
           /* Applicants Tab */
           <div>
             {applicants.length === 0 ? (
@@ -268,8 +269,11 @@ useEffect(() => {
               </div>
             ) : (
               <div className="applications-list">
-                {applicants.map((app) => (
-                  <div key={app._Id || app.jobId || id} className="application-item">
+                {applicants.map((app, idx) => {
+                  const jobId = app._id || app.id || app.jobId;
+                
+                return(
+                  <div key={appId ||`app-${idx}`} className="application-item">
                     <div className="application-header">
                       <div>
                         <p className="application-company">
@@ -280,9 +284,10 @@ useEffect(() => {
 
                       <select
                         value={app.status}
-                        onChange={(e) =>
-                          onUpdateStatus(app._id || app.jobId, e.target.value)
-                        }
+                        disabled={!appId}
+                        onChange={(e) =>{
+                           if(appId) onUpdateStatus(appId, e.target.value)
+                        }}
                         className="admin-status-select"
                       >
                         <option value="Pending">Pending</option>
@@ -296,7 +301,8 @@ useEffect(() => {
                       <span className="job-detail-tag">{app.location}</span>
                     </div>
                   </div>
-                ))}
+                );
+               })}
               </div>
             )}
           </div>
