@@ -26,7 +26,7 @@ const {companyName, location, brandLogo, pay, tag1, tag2, post} = req.body;
 
 const job = await jobModel.create({
     companyName,
-    brandLogo: result.url,
+    brandLogo:brandLogoUrl,
     location,
     pay,
     post,
